@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* FLASH Courier Design System
+   Based on brand guidelines:
+   - Dark: #231f20
+   - Red: #e63946
+   - Salmon: #df8666
+   - Cream: #fef3d7
+*/
+
+@layer base {
+  :root {
+    /* Core brand colors */
+    --flash-dark: 0 3% 12%;
+    --flash-red: 355 79% 56%;
+    --flash-salmon: 18 62% 64%;
+    --flash-cream: 45 91% 92%;
+    
+    /* Semantic tokens */
+    --background: 45 91% 92%;
+    --foreground: 0 3% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 3% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 3% 12%;
+
+    --primary: 355 79% 56%;
+    --primary-foreground: 45 91% 92%;
+
+    --secondary: 18 62% 64%;
+    --secondary-foreground: 0 3% 12%;
+
+    --muted: 40 30% 85%;
+    --muted-foreground: 0 3% 35%;
+
+    --accent: 0 3% 12%;
+    --accent-foreground: 45 91% 92%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 40 20% 80%;
+    --input: 40 20% 80%;
+    --ring: 355 79% 56%;
+
+    --radius: 0.75rem;
+
+    /* Custom shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(0 3% 12% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(0 3% 12% / 0.1), 0 2px 4px -2px hsl(0 3% 12% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(0 3% 12% / 0.1), 0 4px 6px -4px hsl(0 3% 12% / 0.1);
+    --shadow-xl: 0 20px 25px -5px hsl(0 3% 12% / 0.1), 0 8px 10px -6px hsl(0 3% 12% / 0.1);
+    --shadow-glow: 0 0 40px hsl(355 79% 56% / 0.3);
+
+    /* Sidebar variables */
+    --sidebar-background: 0 3% 12%;
+    --sidebar-foreground: 45 91% 92%;
+    --sidebar-primary: 355 79% 56%;
+    --sidebar-primary-foreground: 45 91% 92%;
+    --sidebar-accent: 18 62% 64%;
+    --sidebar-accent-foreground: 0 3% 12%;
+    --sidebar-border: 0 3% 20%;
+    --sidebar-ring: 355 79% 56%;
+  }
+
+  .dark {
+    --background: 0 3% 12%;
+    --foreground: 45 91% 92%;
+
+    --card: 0 3% 16%;
+    --card-foreground: 45 91% 92%;
+
+    --popover: 0 3% 16%;
+    --popover-foreground: 45 91% 92%;
+
+    --primary: 355 79% 56%;
+    --primary-foreground: 45 91% 92%;
+
+    --secondary: 18 62% 64%;
+    --secondary-foreground: 0 3% 12%;
+
+    --muted: 0 3% 25%;
+    --muted-foreground: 40 20% 70%;
+
+    --accent: 45 91% 92%;
+    --accent-foreground: 0 3% 12%;
+
+    --border: 0 3% 25%;
+    --input: 0 3% 25%;
+    --ring: 355 79% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .hero-gradient {
+    background: linear-gradient(135deg, hsl(var(--flash-cream)) 0%, hsl(40 60% 88%) 50%, hsl(var(--flash-salmon) / 0.2) 100%);
+  }
+
+  .dark-section {
+    background: hsl(var(--flash-dark));
+    color: hsl(var(--flash-cream));
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--flash-red)) 0%, hsl(var(--flash-salmon)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
+  }
+
+  .btn-flash {
+    @apply relative overflow-hidden;
+  }
+
+  .btn-flash::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent;
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+  }
+
+  .btn-flash:hover::before {
+    transform: translateX(100%);
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
